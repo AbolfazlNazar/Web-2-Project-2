@@ -2053,9 +2053,12 @@ html {
   height: 100%;
 }
 
-.h-fit {
-  height: -moz-fit-content;
-  height: fit-content;
+.h-\[40px\] {
+  height: 40px;
+}
+
+.h-40 {
+  height: 10rem;
 }
 
 .max-h-\[300px\] {
@@ -2072,6 +2075,18 @@ html {
 
 .max-h-\[98px\] {
   max-height: 98px;
+}
+
+.max-h-\[\] {
+  max-height: ;
+}
+
+.max-h-\[20\] {
+  max-height: 20;
+}
+
+.max-h-\[208px\] {
+  max-height: 208px;
 }
 
 .min-h-0 {
@@ -2096,10 +2111,6 @@ html {
 
 .w-5 {
   width: 1.25rem;
-}
-
-.w-6 {
-  width: 1.5rem;
 }
 
 .w-8 {
@@ -2142,10 +2153,6 @@ html {
   width: 2px;
 }
 
-.w-\[322px\] {
-  width: 322px;
-}
-
 .w-\[450px\] {
   width: 450px;
 }
@@ -2170,6 +2177,10 @@ html {
   width: 74px;
 }
 
+.w-\[80px\] {
+  width: 80px;
+}
+
 .w-\[calc\(100\%-44px\)\] {
   width: calc(100% - 44px);
 }
@@ -2184,15 +2195,6 @@ html {
 
 .w-px {
   width: 1px;
-}
-
-.w-fit {
-  width: -moz-fit-content;
-  width: fit-content;
-}
-
-.w-\[80px\] {
-  width: 80px;
 }
 
 .\!max-w-\[255\.75px\] {
@@ -2215,12 +2217,16 @@ html {
   max-width: 255.75px;
 }
 
-.max-w-\[285px\] {
-  max-width: 285px;
-}
-
 .max-w-lg {
   max-width: 32rem;
+}
+
+.max-w-\[\] {
+  max-width: ;
+}
+
+.max-w-\[258px\] {
+  max-width: 258px;
 }
 
 .flex-1 {
@@ -2359,6 +2365,10 @@ html {
 
 .gap-\[6px\] {
   gap: 6px;
+}
+
+.gap-5 {
+  gap: 1.25rem;
 }
 
 .space-x-4 > :not([hidden]) ~ :not([hidden]) {
@@ -2773,6 +2783,11 @@ html {
   padding-bottom: 1rem;
 }
 
+.px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
 .pb-2 {
   padding-bottom: 0.5rem;
 }
@@ -2909,6 +2924,10 @@ html {
 
 .leading-8 {
   line-height: 2rem;
+}
+
+.leading-10 {
+  line-height: 2.5rem;
 }
 
 .text-black {
@@ -3136,28 +3155,6 @@ html {
   }
 }
 
-@media (max-width: 1023px) {
-  .max-\[1023px\]\:w-full {
-    width: 100%;
-  }
-
-  .max-\[1023px\]\:flex-nowrap {
-    flex-wrap: nowrap;
-  }
-
-  .max-\[1023px\]\:justify-start {
-    justify-content: flex-start;
-  }
-
-  .max-\[1023px\]\:gap-6 {
-    gap: 1.5rem;
-  }
-
-  .max-\[1023px\]\:overflow-x-auto {
-    overflow-x: auto;
-  }
-}
-
 @media (min-width: 768px) {
   .md\:invisible {
     visibility: hidden;
@@ -3167,28 +3164,16 @@ html {
     position: fixed;
   }
 
+  .md\:left-2 {
+    left: 0.5rem;
+  }
+
   .md\:left-72 {
     left: 18rem;
   }
 
   .md\:top-3 {
     top: 0.75rem;
-  }
-
-  .md\:left-2 {
-    left: 0.5rem;
-  }
-
-  .md\:left-\[\] {
-    left: ;
-  }
-
-  .md\:left-5 {
-    left: 1.25rem;
-  }
-
-  .md\:left-3 {
-    left: 0.75rem;
   }
 
   .md\:mx-4 {
@@ -3205,8 +3190,24 @@ html {
     margin-top: 2rem;
   }
 
+  .md\:mt-2 {
+    margin-top: 0.5rem;
+  }
+
+  .md\:mt-1 {
+    margin-top: 0.25rem;
+  }
+
+  .md\:mt-10 {
+    margin-top: 2.5rem;
+  }
+
   .md\:block {
     display: block;
+  }
+
+  .md\:grid {
+    display: grid;
   }
 
   .md\:hidden {
@@ -3221,16 +3222,16 @@ html {
     height: clamp(582px, calc(61.39vw + 112.6px), 741px) !important;
   }
 
-  .md\:h-6 {
-    height: 1.5rem;
+  .md\:h-3 {
+    height: 0.75rem;
   }
 
   .md\:h-4 {
     height: 1rem;
   }
 
-  .md\:h-3 {
-    height: 0.75rem;
+  .md\:h-6 {
+    height: 1.5rem;
   }
 
   .md\:max-h-\[573px\] {
@@ -3245,12 +3246,44 @@ html {
     max-height: 741px;
   }
 
+  .md\:max-h-\[745px\] {
+    max-height: 745px;
+  }
+
+  .md\:max-h-\[\'\'\] {
+    max-height: '';
+  }
+
+  .md\:max-h-\[\] {
+    max-height: ;
+  }
+
+  .md\:max-h-\[208px\] {
+    max-height: 208px;
+  }
+
   .md\:min-h-\[521px\] {
     min-height: 521px;
   }
 
   .md\:min-h-\[582px\] {
     min-height: 582px;
+  }
+
+  .md\:w-3 {
+    width: 0.75rem;
+  }
+
+  .md\:w-4 {
+    width: 1rem;
+  }
+
+  .md\:w-6 {
+    width: 1.5rem;
+  }
+
+  .md\:w-9 {
+    width: 2.25rem;
   }
 
   .md\:w-\[clamp\(310px\2c calc\(45\.56vw_-_38px\)\2c 428px\)\] {
@@ -3261,6 +3294,11 @@ html {
     width: clamp(350px, calc(53.67vw - 38.7px), 511px);
   }
 
+  .md\:w-fit {
+    width: -moz-fit-content;
+    width: fit-content;
+  }
+
   .md\:w-full {
     width: 100%;
   }
@@ -3269,49 +3307,32 @@ html {
     width: 100vw;
   }
 
-  .md\:w-6 {
-    width: 1.5rem;
-  }
-
-  .md\:w-fit {
-    width: -moz-fit-content;
-    width: fit-content;
-  }
-
-  .md\:w-7 {
-    width: 1.75rem;
-  }
-
-  .md\:w-10 {
-    width: 2.5rem;
-  }
-
-  .md\:w-9 {
-    width: 2.25rem;
-  }
-
-  .md\:w-3 {
-    width: 0.75rem;
-  }
-
-  .md\:w-\[\] {
-    width: ;
-  }
-
-  .md\:w-\[200px\] {
-    width: 200px;
-  }
-
-  .md\:w-4 {
-    width: 1rem;
-  }
-
   .md\:min-w-\[372px\] {
     min-width: 372px;
   }
 
   .md\:max-w-\[511px\] {
     max-width: 511px;
+  }
+
+  .md\:max-w-\[\] {
+    max-width: ;
+  }
+
+  .md\:max-w-\[440px\] {
+    max-width: 440px;
+  }
+
+  .md\:max-w-\[258px\] {
+    max-width: 258px;
+  }
+
+  .md\:items-start {
+    align-items: flex-start;
+  }
+
+  .md\:items-stretch {
+    align-items: stretch;
   }
 
   .md\:rounded-none {
@@ -3323,11 +3344,6 @@ html {
     background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
   }
 
-  .md\:px-3 {
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
-  }
-
   .md\:px-0 {
     padding-left: 0px;
     padding-right: 0px;
@@ -3337,8 +3353,8 @@ html {
     padding-top: 65px;
   }
 
-  .md\:pr-7 {
-    padding-right: 1.75rem;
+  .md\:text-\[11px\] {
+    font-size: 11px;
   }
 
   .md\:text-base {
@@ -3355,14 +3371,6 @@ html {
     font-size: 0.75rem;
     line-height: 1rem;
   }
-
-  .md\:text-\[11px\] {
-    font-size: 11px;
-  }
-
-  .md\:text-\[11p\] {
-    color: 11p;
-  }
 }
 
 @media (min-width: 1024px) {
@@ -3374,20 +3382,20 @@ html {
     position: relative;
   }
 
-  .lg\:left-60 {
-    left: 15rem;
-  }
-
-  .lg\:top-5 {
-    top: 1.25rem;
-  }
-
   .lg\:left-4 {
     left: 1rem;
   }
 
+  .lg\:left-60 {
+    left: 15rem;
+  }
+
   .lg\:left-\[22px\] {
     left: 22px;
+  }
+
+  .lg\:top-5 {
+    top: 1.25rem;
   }
 
   .lg\:mx-0 {
@@ -3423,20 +3431,20 @@ html {
     height: clamp(319px, 27.57vw, 397px) !important;
   }
 
-  .lg\:h-8 {
-    height: 2rem;
-  }
-
-  .lg\:h-6 {
-    height: 1.5rem;
-  }
-
   .lg\:h-10 {
     height: 2.5rem;
   }
 
   .lg\:h-5 {
     height: 1.25rem;
+  }
+
+  .lg\:h-6 {
+    height: 1.5rem;
+  }
+
+  .lg\:h-8 {
+    height: 2rem;
   }
 
   .lg\:max-h-\[220px\] {
@@ -3447,8 +3455,32 @@ html {
     max-height: 397px;
   }
 
+  .lg\:max-h-\[98px\] {
+    max-height: 98px;
+  }
+
   .lg\:min-h-\[319px\] {
     min-height: 319px;
+  }
+
+  .lg\:w-14 {
+    width: 3.5rem;
+  }
+
+  .lg\:w-5 {
+    width: 1.25rem;
+  }
+
+  .lg\:w-6 {
+    width: 1.5rem;
+  }
+
+  .lg\:w-8 {
+    width: 2rem;
+  }
+
+  .lg\:w-\[322px\] {
+    width: 322px;
   }
 
   .lg\:w-\[535px\] {
@@ -3468,28 +3500,8 @@ html {
     width: 100%;
   }
 
-  .lg\:w-8 {
-    width: 2rem;
-  }
-
-  .lg\:w-\[322px\] {
-    width: 322px;
-  }
-
-  .lg\:w-14 {
-    width: 3.5rem;
-  }
-
-  .lg\:w-6 {
-    width: 1.5rem;
-  }
-
-  .lg\:w-\[calc\(100\%-44px\)\] {
-    width: calc(100% - 44px);
-  }
-
-  .lg\:w-5 {
-    width: 1.25rem;
+  .lg\:w-\[46\%\] {
+    width: 46%;
   }
 
   .lg\:min-w-\[130px\] {
@@ -3500,12 +3512,20 @@ html {
     max-width: 195px;
   }
 
+  .lg\:max-w-\[285px\] {
+    max-width: 285px;
+  }
+
   .lg\:max-w-screen-xl {
     max-width: 1280px;
   }
 
-  .lg\:max-w-\[175\.73px\] {
-    max-width: 175.73px;
+  .lg\:max-w-\[255\.75px\] {
+    max-width: 255.75px;
+  }
+
+  .lg\:max-w-\[123px\] {
+    max-width: 123px;
   }
 
   .lg\:grid-cols-3 {
@@ -3520,6 +3540,10 @@ html {
     justify-content: flex-start;
   }
 
+  .lg\:justify-between {
+    justify-content: space-between;
+  }
+
   .lg\:gap-4 {
     gap: 1rem;
   }
@@ -3528,12 +3552,12 @@ html {
     gap: 2.25rem;
   }
 
-  .lg\:rounded-2xl {
-    border-radius: 1rem;
+  .lg\:gap-20 {
+    gap: 5rem;
   }
 
-  .lg\:rounded-3xl {
-    border-radius: 1.5rem;
+  .lg\:rounded-2xl {
+    border-radius: 1rem;
   }
 
   .lg\:px-4 {
@@ -3544,11 +3568,6 @@ html {
   .lg\:px-6 {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
-  }
-
-  .lg\:px-0 {
-    padding-left: 0px;
-    padding-right: 0px;
   }
 
   .lg\:px-7 {
@@ -3569,9 +3588,8 @@ html {
     line-height: 2rem;
   }
 
-  .lg\:text-sm {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
+  .lg\:text-\[clamp\(12px\2c 1\.1vw\2c 14px\)\] {
+    font-size: clamp(12px, 1.1vw, 14px);
   }
 
   .lg\:text-base {
@@ -3579,15 +3597,21 @@ html {
     line-height: 1.5rem;
   }
 
-  .lg\:text-\[clamp\(12px\2c 1\.1vw\2c 14px\)\] {
-    font-size: clamp(12px, 1.1vw, 14px);
+  .lg\:text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
   }
 
-  .group:hover .lg\:group-hover\:opacity-100 {
-    opacity: 1;
+  .lg\:text-lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
   }
 
   .group:hover .lg\:group-hover\:opacity-0 {
     opacity: 0;
+  }
+
+  .group:hover .lg\:group-hover\:opacity-100 {
+    opacity: 1;
   }
 }
