@@ -157,6 +157,7 @@ items.forEach((item) => {
 // swiper haye main
 const swiperConfigs = [
   ".mySwiper-line-1-tablet",
+  ".mySwiper-line-6-tablet",
   ".mySwiper-line-2",
   ".mySwiper-line-4",
   ".mySwiper-line-7",
@@ -189,17 +190,20 @@ swiperConfigs.forEach((selector) => {
     loop: false,
 
     breakpoints: {
+      // Tablet
       768: {
         slidesPerView:
           selector === ".mySwiper-line-1-tablet"
             ? 2.3
             : selector === ".mySwiper-line-11"
               ? 3.2
-              : 5,
+              : 4,
+
         slidesOffsetAfter: 28,
         slidesOffsetBefore: 28,
       },
 
+      // Laptop
       1024: {
         slidesPerView:
           selector === ".mySwiper-line-1-tablet"
