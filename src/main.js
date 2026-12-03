@@ -8,6 +8,7 @@ btn.addEventListener("click", (e) => {
 
   btn.textContent = text.classList.contains("hidden") ? "بیشتر" : "کمتر";
 });
+
 const carousel = document.querySelector("#mainCarousel");
 
 if (carousel) {
@@ -292,4 +293,46 @@ if (mega) {
 
   // پیش‌فرض: آیتم اول فعال باشه
   if (items[0]) activate(items[0].dataset.menu);
+}
+// footer read more tablet
+const readMoreBtn = document.getElementById("tabletReadMoreBtn");
+const moreText = document.getElementById("tabletMoreText");
+const introText = document.getElementById("tabletIntroText");
+const readMoreText = document.getElementById("tabletReadMoreText");
+const readMoreArrow = document.getElementById("tabletReadMoreArrow");
+
+if (readMoreBtn && moreText && introText) {
+  let isExpanded = false;
+
+  moreText.style.maxHeight = "0px";
+  moreText.style.opacity = "0";
+
+  readMoreBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    if (!isExpanded) {
+      moreText.style.maxHeight = moreText.scrollHeight + "px";
+      moreText.style.opacity = "1";
+      introText.style.opacity = "1";
+
+      readMoreText.textContent = "کمتر";
+      readMoreArrow.style.transform = "rotate(180deg)";
+
+      isExpanded = true;
+    } else {
+      moreText.style.maxHeight = moreText.scrollHeight + "px";
+
+      requestAnimationFrame(() => {
+        moreText.style.maxHeight = "0px";
+        moreText.style.opacity = "0";
+      });
+
+      introText.style.opacity = "0.3";
+
+      readMoreText.textContent = "بیشتر";
+      readMoreArrow.style.transform = "rotate(0deg)";
+
+      isExpanded = false;
+    }
+  });
 }
