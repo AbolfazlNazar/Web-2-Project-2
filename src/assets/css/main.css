@@ -1040,6 +1040,19 @@ html {
   justify-self: end;
 }
 
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: var(--navbar-padding, 0.5rem);
+  min-height: 4rem;
+  width: 100%;
+}
+
+:where(.navbar > *:not(script, style)) {
+  display: inline-flex;
+  align-items: center;
+}
+
 .toggle {
   flex-shrink: 0;
   --tglbg: var(--fallback-b1,oklch(var(--b1)/1));
@@ -1768,6 +1781,10 @@ html {
   visibility: hidden;
 }
 
+.fixed {
+  position: fixed;
+}
+
 .absolute {
   position: absolute;
 }
@@ -1852,10 +1869,6 @@ html {
   margin: auto;
 }
 
-.m-4 {
-  margin: 1rem;
-}
-
 .my-10 {
   margin-top: 2.5rem;
   margin-bottom: 2.5rem;
@@ -1912,6 +1925,10 @@ html {
   margin-top: 0.75rem;
 }
 
+.mt-4 {
+  margin-top: 1rem;
+}
+
 .mt-6 {
   margin-top: 1.5rem;
 }
@@ -1928,8 +1945,8 @@ html {
   margin-top: auto;
 }
 
-.mt-4 {
-  margin-top: 1rem;
+.mr-auto {
+  margin-right: auto;
 }
 
 .line-clamp-1 {
@@ -1944,10 +1961,6 @@ html {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-}
-
-.block {
-  display: block;
 }
 
 .flex {
@@ -2042,8 +2055,16 @@ html {
   height: 18px;
 }
 
+.h-\[1px\] {
+  height: 1px;
+}
+
 .h-\[26px\] {
   height: 26px;
+}
+
+.h-\[28px\] {
+  height: 28px;
 }
 
 .h-\[520px\] {
@@ -2086,18 +2107,6 @@ html {
   height: 100%;
 }
 
-.h-\[\] {
-  height: ;
-}
-
-.h-\[28px\] {
-  height: 28px;
-}
-
-.h-\[1px\] {
-  height: 1px;
-}
-
 .max-h-\[300px\] {
   max-height: 300px;
 }
@@ -2110,8 +2119,20 @@ html {
   max-height: 73px;
 }
 
+.max-h-0 {
+  max-height: 0px;
+}
+
+.max-h-\[5000px\] {
+  max-height: 5000px;
+}
+
 .min-h-0 {
   min-height: 0px;
+}
+
+.w-10 {
+  width: 2.5rem;
 }
 
 .w-11 {
@@ -2156,6 +2177,10 @@ html {
 
 .w-\[112px\] {
   width: 112px;
+}
+
+.w-\[114px\] {
+  width: 114px;
 }
 
 .w-\[155px\] {
@@ -2232,14 +2257,6 @@ html {
 
 .w-screen {
   width: 100vw;
-}
-
-.w-10 {
-  width: 2.5rem;
-}
-
-.w-\[114px\] {
-  width: 114px;
 }
 
 .max-w-\[142px\] {
@@ -2348,6 +2365,10 @@ html {
   justify-content: space-between;
 }
 
+.justify-around {
+  justify-content: space-around;
+}
+
 .justify-evenly {
   justify-content: space-evenly;
 }
@@ -2396,10 +2417,6 @@ html {
   gap: 6px;
 }
 
-.gap-5 {
-  gap: 1.25rem;
-}
-
 .space-x-4 > :not([hidden]) ~ :not([hidden]) {
   --tw-space-x-reverse: 0;
   margin-right: calc(1rem * var(--tw-space-x-reverse));
@@ -2424,6 +2441,10 @@ html {
 
 .whitespace-nowrap {
   white-space: nowrap;
+}
+
+.\!rounded-md {
+  border-radius: 0.375rem !important;
 }
 
 .rounded-2xl {
@@ -2452,18 +2473,6 @@ html {
 
 .rounded-xl {
   border-radius: 0.75rem;
-}
-
-.\!rounded-lg {
-  border-radius: 0.5rem !important;
-}
-
-.\!rounded-md {
-  border-radius: 0.375rem !important;
-}
-
-.rounded {
-  border-radius: 0.25rem;
 }
 
 .rounded-b-xl {
@@ -2579,6 +2588,11 @@ html {
   background-color: rgb(74 74 74 / var(--tw-bg-opacity, 1));
 }
 
+.bg-green-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(220 252 231 / var(--tw-bg-opacity, 1));
+}
+
 .bg-green400 {
   --tw-bg-opacity: 1;
   background-color: rgb(25 177 106 / var(--tw-bg-opacity, 1));
@@ -2611,16 +2625,6 @@ html {
 .bg-white25 {
   --tw-bg-opacity: 1;
   background-color: rgb(240 240 242 / var(--tw-bg-opacity, 1));
-}
-
-.bg-green-200 {
-  --tw-bg-opacity: 1;
-  background-color: rgb(187 247 208 / var(--tw-bg-opacity, 1));
-}
-
-.bg-green-100 {
-  --tw-bg-opacity: 1;
-  background-color: rgb(220 252 231 / var(--tw-bg-opacity, 1));
 }
 
 .bg-gradient-to-b {
@@ -2681,12 +2685,6 @@ html {
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
 
-.from-green400 {
-  --tw-gradient-from: #19B16A var(--tw-gradient-from-position);
-  --tw-gradient-to: rgb(25 177 106 / 0) var(--tw-gradient-to-position);
-  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
-}
-
 .from-25\% {
   --tw-gradient-from-position: 25%;
 }
@@ -2703,6 +2701,10 @@ html {
   --tw-gradient-to: #53565A var(--tw-gradient-to-position);
 }
 
+.to-green300 {
+  --tw-gradient-to: #00BF6F var(--tw-gradient-to-position);
+}
+
 .to-orange300 {
   --tw-gradient-to: #F06425 var(--tw-gradient-to-position);
 }
@@ -2713,10 +2715,6 @@ html {
 
 .to-white {
   --tw-gradient-to: #fff var(--tw-gradient-to-position);
-}
-
-.to-green300 {
-  --tw-gradient-to: #00BF6F var(--tw-gradient-to-position);
 }
 
 .to-25\% {
@@ -2847,11 +2845,6 @@ html {
 .py-4 {
   padding-top: 1rem;
   padding-bottom: 1rem;
-}
-
-.px-10 {
-  padding-left: 2.5rem;
-  padding-right: 2.5rem;
 }
 
 .pb-2 {
@@ -3005,6 +2998,11 @@ html {
   color: rgb(0 0 0 / var(--tw-text-opacity, 1));
 }
 
+.text-black400 {
+  --tw-text-opacity: 1;
+  color: rgb(46 46 46 / var(--tw-text-opacity, 1));
+}
+
 .text-gray-500 {
   --tw-text-opacity: 1;
   color: rgb(107 114 128 / var(--tw-text-opacity, 1));
@@ -3040,16 +3038,6 @@ html {
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
 }
 
-.text-black400 {
-  --tw-text-opacity: 1;
-  color: rgb(46 46 46 / var(--tw-text-opacity, 1));
-}
-
-.text-gray200 {
-  --tw-text-opacity: 1;
-  color: rgb(156 163 175 / var(--tw-text-opacity, 1));
-}
-
 .underline {
   text-decoration-line: underline;
 }
@@ -3072,6 +3060,42 @@ html {
 
 .opacity-\[0\.98\] {
   opacity: 0.98;
+}
+
+.opacity-60 {
+  opacity: 0.6;
+}
+
+.opacity-100 {
+  opacity: 1;
+}
+
+.opacity-50 {
+  opacity: 0.5;
+}
+
+.opacity-75 {
+  opacity: 0.75;
+}
+
+.opacity-25 {
+  opacity: 0.25;
+}
+
+.opacity-\[\] {
+  opacity: ;
+}
+
+.opacity-\[0\] {
+  opacity: 0;
+}
+
+.opacity-\[0\.\] {
+  opacity: 0.;
+}
+
+.opacity-\[0\.3\] {
+  opacity: 0.3;
 }
 
 .shadow-\[0px_-1px_20px_0px_rgba\(0\2c 0\2c 0\2c 0\.15\)\] {
@@ -3099,6 +3123,20 @@ html {
 
 .transition-opacity {
   transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.transition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-backdrop-filter;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.transition-transform {
+  transition-property: transform;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
 }
@@ -3635,11 +3673,6 @@ html {
 
   .lg\:rounded-2xl {
     border-radius: 1rem;
-  }
-
-  .lg\:bg-gray-100 {
-    --tw-bg-opacity: 1;
-    background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
   }
 
   .lg\:px-0 {
