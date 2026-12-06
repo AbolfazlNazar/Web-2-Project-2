@@ -160,6 +160,7 @@ const swiperConfigs = [
   ".mySwiper-line-1-tablet",
   ".mySwiper-line-6-tablet",
   ".mySwiper-line-2",
+  ".mySwiper-line-3",
   ".mySwiper-line-4",
   ".mySwiper-line-7",
   ".mySwiper-line-8",
@@ -194,11 +195,13 @@ swiperConfigs.forEach((selector) => {
       // Tablet
       768: {
         slidesPerView:
-          selector === ".mySwiper-line-1-tablet"
-            ? 2.3
-            : selector === ".mySwiper-line-11"
-              ? 3.2
-              : 4,
+          selector === ".mySwiper-line-3"
+            ? 5.5
+            : selector === ".mySwiper-line-1-tablet"
+              ? 2.3
+              : selector === ".mySwiper-line-11"
+                ? 3.2
+                : 4,
 
         slidesOffsetAfter: 28,
         slidesOffsetBefore: 28,
@@ -207,11 +210,13 @@ swiperConfigs.forEach((selector) => {
       // Laptop
       1024: {
         slidesPerView:
-          selector === ".mySwiper-line-1-tablet"
-            ? 2
-            : selector === ".mySwiper-line-11"
-              ? 4
-              : 5,
+          selector === ".mySwiper-line-3"
+            ? swiperElement.querySelectorAll(".swiper-slide").length
+            : selector === ".mySwiper-line-1-tablet"
+              ? 2
+              : selector === ".mySwiper-line-11"
+                ? 4
+                : 5,
       },
     },
 
