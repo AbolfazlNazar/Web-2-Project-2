@@ -192,6 +192,20 @@ swiperConfigs.forEach((selector) => {
     loop: false,
 
     breakpoints: {
+      // mobile
+      360: {
+        slidesPerView:
+          selector === ".mySwiper-line-3"
+            ? 3.6
+            : selector === ".mySwiper-line-1-tablet"
+              ? 1.9
+              : selector === ".mySwiper-line-11"
+                ? 1.3
+                : 2,
+
+        slidesOffsetAfter: 24,
+        slidesOffsetBefore: 24,
+      },
       // Tablet
       768: {
         slidesPerView:
@@ -299,6 +313,50 @@ if (mega) {
   // پیش‌فرض: آیتم اول فعال باشه
   if (items[0]) activate(items[0].dataset.menu);
 }
+
+// footer read more tablet
+// const readMoreBtn = document.getElementById("tabletReadMoreBtn");
+// const moreText = document.getElementById("tabletMoreText");
+// const introText = document.getElementById("tabletIntroText");
+// const readMoreText = document.getElementById("tabletReadMoreText");
+// const readMoreArrow = document.getElementById("tabletReadMoreArrow");
+
+// if (readMoreBtn && moreText && introText) {
+//   let isExpanded = false;
+
+//   moreText.style.maxHeight = "0px";
+//   moreText.style.opacity = "0";
+
+//   readMoreBtn.addEventListener("click", (e) => {
+//     e.preventDefault();
+
+//     if (!isExpanded) {
+//       moreText.style.maxHeight = moreText.scrollHeight + "px";
+//       moreText.style.opacity = "1";
+//       introText.style.opacity = "1";
+
+//       readMoreText.textContent = "کمتر";
+//       readMoreArrow.style.transform = "rotate(180deg)";
+
+//       isExpanded = true;
+//     } else {
+//       moreText.style.maxHeight = moreText.scrollHeight + "px";
+
+//       requestAnimationFrame(() => {
+//         moreText.style.maxHeight = "0px";
+//         moreText.style.opacity = "0";
+//       });
+
+//       introText.style.opacity = "0.3";
+
+//       readMoreText.textContent = "بیشتر";
+//       readMoreArrow.style.transform = "rotate(0deg)";
+
+//       isExpanded = false;
+//     }
+//   });
+// }
+
 // footer read more tablet
 const readMoreBtn = document.getElementById("tabletReadMoreBtn");
 const moreText = document.getElementById("tabletMoreText");
@@ -309,8 +367,34 @@ const readMoreArrow = document.getElementById("tabletReadMoreArrow");
 if (readMoreBtn && moreText && introText) {
   let isExpanded = false;
 
+  const isTablet = () => {
+    return window.innerWidth >= 360 && window.innerWidth <= 1023;
+  };
+
+  // نمایش فقط یک خط در حالت بسته
+  function updateIntroText() {
+    if (isTablet() && !isExpanded) {
+      introText.style.display = "-webkit-box";
+      introText.style.webkitLineClamp = "1";
+      introText.style.webkitBoxOrient = "vertical";
+      introText.style.overflow = "hidden";
+      introText.style.textOverflow = "ellipsis";
+    } else {
+      introText.style.display = "";
+      introText.style.webkitLineClamp = "";
+      introText.style.webkitBoxOrient = "";
+      introText.style.overflow = "";
+      introText.style.textOverflow = "";
+    }
+  }
+
   moreText.style.maxHeight = "0px";
   moreText.style.opacity = "0";
+
+  updateIntroText();
+
+  // هماهنگی با تغییر سایز صفحه
+  window.addEventListener("resize", updateIntroText);
 
   readMoreBtn.addEventListener("click", (e) => {
     e.preventDefault();
@@ -320,10 +404,16 @@ if (readMoreBtn && moreText && introText) {
       moreText.style.opacity = "1";
       introText.style.opacity = "1";
 
-      readMoreText.textContent = "کمتر";
-      readMoreArrow.style.transform = "rotate(180deg)";
-
       isExpanded = true;
+      updateIntroText();
+
+      if (readMoreText) {
+        readMoreText.textContent = "کمتر";
+      }
+
+      if (readMoreArrow) {
+        readMoreArrow.style.transform = "rotate(180deg)";
+      }
     } else {
       moreText.style.maxHeight = moreText.scrollHeight + "px";
 
@@ -334,10 +424,16 @@ if (readMoreBtn && moreText && introText) {
 
       introText.style.opacity = "0.3";
 
-      readMoreText.textContent = "بیشتر";
-      readMoreArrow.style.transform = "rotate(0deg)";
-
       isExpanded = false;
+      updateIntroText();
+
+      if (readMoreText) {
+        readMoreText.textContent = "بیشتر";
+      }
+
+      if (readMoreArrow) {
+        readMoreArrow.style.transform = "rotate(0deg)";
+      }
     }
   });
 }
